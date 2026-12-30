@@ -14,4 +14,8 @@ npm run dev        # http://localhost:5180
 
 The browser calls `/api/*`; the Vite server forwards it to `https://api.sugandhith.in/v1/*`
 and adds the key there, so the key is never in the client bundle.
-A production deployment needs the same proxy on its own server.
+## Deploy on Vercel
+
+[api/proxy.js](api/proxy.js) does the same forwarding in production, and [vercel.json](vercel.json)
+routes `/api/*` to it. Add `SUGANDHITH_API_KEY` under Project → Settings → Environment Variables,
+then redeploy. On any other host you need an equivalent proxy.
